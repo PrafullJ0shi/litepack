@@ -36,8 +36,8 @@ def make(key_points: list[str], terms: list[Term], limit: int = 10, seed: int = 
                 continue
             m = occ[0]
             prompt = s[: m.start()] + BLANK + s[m.end():]
-            if len(prompt.split()) < 6:
-                continue
+            if len(prompt.split()) < 6 or t.term.lower() in prompt.lower():
+                continue                # "acids" left in the prompt would give "Acid" away
             others = [n for n in names if n.lower() != t.term.lower() and not _occurrences(n, prompt)]
             options = rng.sample(others, k=min(3, len(others))) + [t.term] if len(others) >= 2 else []
             rng.shuffle(options)
