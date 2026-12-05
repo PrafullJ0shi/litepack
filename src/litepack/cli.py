@@ -14,6 +14,10 @@ def kb(n: int) -> str:
     return f"{n / 1000:.1f} KB"
 
 
+def secs(x: float) -> str:
+    return "under 1 s" if x < 1 else f"about {x:.0f} s"
+
+
 def cmd_build(a) -> int:
     if a.wiki:
         doc = from_wikipedia(a.wiki, a.lang)
@@ -34,8 +38,8 @@ def cmd_build(a) -> int:
     print(f"{out}  {doc.title}  ({doc.lang})")
     print(f"  {len(pack.sections)} sections, {pts} key points, {len(pack.terms)} glossary terms, "
           f"{len(pack.questions)} questions, full text {'included' if pack.full_text else 'left out'}")
-    print(f"  size {kb(pack.size)}, {kb(pack.gzip_size)} compressed; about "
-          f"{pack.seconds_on_2g():.0f} s on 2G (50 kbit/s), {pack.seconds_on_2g(False):.0f} s uncompressed")
+    print(f"  size {kb(pack.size)}, {kb(pack.gzip_size)} compressed; {secs(pack.seconds_on_2g())} on 2G "
+          f"(50 kbit/s), {secs(pack.seconds_on_2g(False))} uncompressed")
     for n in pack.notes:
         print(f"  note: {n}")
     return 0 if pack.size <= a.limit * 1000 else 1
