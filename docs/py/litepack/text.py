@@ -9,7 +9,7 @@ WORD = re.compile(r"[^\W\d_](?:[\w\u0900-\u097F]|['’-][^\W\d_])*", re.UNICODE)
 # sentence ends: . ? ! and the Devanagari danda, followed by space and a capital, a digit or any Devanagari letter
 SENT_END = re.compile(r"(?<=[.?!।])[\"'”’)]*\s+(?=[\"'“‘(]?[A-Z0-9\u0900-\u097F])")
 HEADING_MD = re.compile(r"^(#{1,4})\s+(.+?)\s*#*\s*$")
-HEADING_WIKI = re.compile(r"^(={2,4})\s*(.+?)\s*\1\s*$")
+HEADING_WIKI = re.compile(r"^(={2,6})\s*([^=].*?)\s*\1\s*$")
 ABBREV = re.compile(r"\b(e\.g|i\.e|etc|vs|Dr|Mr|Mrs|Ms|St|Fig|No|approx|ca)\.$", re.I)
 
 STOP_EN = set("""a an the and or but if then than so of in on at to for from by with without as is are was were be been being
