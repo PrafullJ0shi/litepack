@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img alt="pytest: 12 passed" src="https://img.shields.io/badge/pytest-12%20passed-2B40B0">
+  <img alt="pytest: 13 passed" src="https://img.shields.io/badge/pytest-13%20passed-2B40B0">
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-2B40B0">
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-none-2B40B0">
   <a href="docs/EVALS.md"><img alt="Evaluated on 16 articles" src="https://img.shields.io/badge/evaluated-16%20articles-2B40B0"></a>
@@ -127,7 +127,7 @@ pip install -e ".[dev]"
 pytest -q
 ```
 
-12 tests cover sentence splitting in English and Hindi, verbatim key points, the glossary patterns, question checks,
+13 tests cover sentence splitting in English and Hindi, verbatim key points, the glossary patterns, question checks,
 the size limit and output that works without JavaScript. A GitHub Actions workflow for Windows and Ubuntu is in [ci/](ci/).
 
 ## Limits
