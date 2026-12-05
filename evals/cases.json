@@ -1,0 +1,98 @@
+[
+ {
+  "id": "photosynthesis-en",
+  "title": "Photosynthesis",
+  "lang": "en",
+  "mobile_bytes": 980514
+ },
+ {
+  "id": "cell-en",
+  "title": "Cell (biology)",
+  "lang": "en",
+  "mobile_bytes": 1034456
+ },
+ {
+  "id": "water-cycle-en",
+  "title": "Water cycle",
+  "lang": "en",
+  "mobile_bytes": 415511
+ },
+ {
+  "id": "electricity-en",
+  "title": "Electricity",
+  "lang": "en",
+  "mobile_bytes": 696114
+ },
+ {
+  "id": "acid-en",
+  "title": "Acid",
+  "lang": "en",
+  "mobile_bytes": 368805
+ },
+ {
+  "id": "fraction-en",
+  "title": "Fraction",
+  "lang": "en",
+  "mobile_bytes": 690209
+ },
+ {
+  "id": "monsoon-en",
+  "title": "Monsoon",
+  "lang": "en",
+  "mobile_bytes": 458195
+ },
+ {
+  "id": "constitution-of-india-en",
+  "title": "Constitution of India",
+  "lang": "en",
+  "mobile_bytes": 1059694
+ },
+ {
+  "id": "photosynthesis-hi",
+  "title": "प्रकाश संश्लेषण",
+  "lang": "hi",
+  "mobile_bytes": 319267
+ },
+ {
+  "id": "cell-hi",
+  "title": "कोशिका",
+  "lang": "hi",
+  "mobile_bytes": 247865
+ },
+ {
+  "id": "water-cycle-hi",
+  "title": "जल चक्र",
+  "lang": "hi",
+  "mobile_bytes": 134931
+ },
+ {
+  "id": "electricity-hi",
+  "title": "विद्युत",
+  "lang": "hi",
+  "mobile_bytes": 178317
+ },
+ {
+  "id": "acid-hi",
+  "title": "अम्ल",
+  "lang": "hi",
+  "mobile_bytes": 187976
+ },
+ {
+  "id": "monsoon-hi",
+  "title": "मानसून",
+  "lang": "hi",
+  "mobile_bytes": 208550
+ },
+ {
+  "id": "constitution-of-india-hi",
+  "title": "भारत का संविधान",
+  "lang": "hi",
+  "mobile_bytes": 367514
+ },
+ {
+  "id": "solar-system-hi",
+  "title": "सौर मण्डल",
+  "lang": "hi",
+  "mobile_bytes": 386738
+ }
+]
