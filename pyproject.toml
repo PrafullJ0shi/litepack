@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "litepack"
+version = "0.1.0"
+description = "Turn notes, a PDF or a Wikipedia article into one small offline study page: key points, glossary and self-test, under 200 KB."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Prafull Joshi"}]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["education", "offline", "low-bandwidth", "study", "hindi", "extractive-summary"]
+
+[project.optional-dependencies]
+pdf = ["pypdf>=4"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+litepack = "litepack.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
