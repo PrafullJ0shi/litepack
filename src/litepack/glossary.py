@@ -19,6 +19,10 @@ HI_DEF = re.compile(r"^(?P<t>[\u0900-\u097F]+(?:\s+[\u0900-\u097F]+){0,2}?)\s+(?
 EN_CALLED = re.compile(r"\b(?:called|known\s+as|termed)\s+(?:the\s+|a\s+|an\s+)?(?P<t>[A-Za-z][\w-]*(?:\s+[A-Za-z][\w-]*){0,2})")
 # "... को प्रकाश संश्लेषण कहते हैं", "... प्रकाश अभिक्रिया कहलाती है"
 HI_CALLED = re.compile(r"(?P<t>(?:[\u0900-\u097F]+\s+){0,1}[\u0900-\u097F]+)\s+(?:कहते\s+हैं|कहलाता\s+है|कहलाती\s+है|कहलाते\s+हैं)")
+# "जल चक्र (Water cycle) पृथ्वी पर ..." : a Hindi term followed by its English name
+HI_PAREN = re.compile(r"^(?P<t>[\u0900-\u097F]+(?:\s+[\u0900-\u097F]+){0,2})\s*\((?:अंग्रेज़ी:\s*|अंग्रेजी:\s*)?[A-Za-z][^)]{0,60}\)")
+# "मानसून या पावस, ... हवाओं को कहते हैं" : the term opens a sentence that ends by naming it
+HI_OPEN_CALLED = re.compile(r"^(?P<t>[\u0900-\u097F]+(?:\s+[\u0900-\u097F]+)?)(?:\s+या\s+[^,]{1,30})?,.*\s(?:को\s+)?(?:कहते\s+हैं|कहा\s+जाता\s+है)")
 BAD_START = {"it", "this", "that", "these", "those", "there", "he", "she", "they", "we", "you", "one", "which",
              "what", "such", "each", "here", "its", "all", "some", "most", "many", "another", "other", "both"}
 
@@ -44,6 +48,10 @@ def _candidate(sentence: str) -> str | None:
         if not t or first in BAD_START or all(w.lower() in STOP for w in t.split()):
             return None
         return t
+    for rx in (HI_PAREN, HI_OPEN_CALLED):
+        m = rx.match(sentence)
+        if m and m.group("t").split()[0] not in STOP:
+            return m.group("t").strip()
     m = HI_DEF.match(sentence)
     if m:
         t = m.group("t").strip()

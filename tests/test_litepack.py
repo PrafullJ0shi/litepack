@@ -102,3 +102,12 @@ def test_back_matter_removed():
 def test_search_script_skips_quiz_and_contents():
     p = build(from_text(NOTES))
     assert re.search(r"closest\('\.q,nav,form'\)", p.html)
+
+
+def test_hindi_definitions_with_english_name_and_kahte_hain():
+    t = ("जल चक्र (Water cycle) पृथ्वी पर जल के एक रूप से दूसरे रूप में बदलने की चक्रीय प्रक्रिया है। "
+         "जल चक्र में वाष्पन और संघनन दोनों होते हैं और यह लगातार चलता रहता है। "
+         "मानसून या पावस, समुद्र की ओर से आने वाली उन मौसमी हवाओं को कहते हैं जो भारी वर्षा लाती हैं। "
+         "भारत में मानसून जून से सितंबर तक सक्रिय रहता है और खेती इसी पर टिकी है।")
+    terms = {x.term for x in find_terms(split_sections(t))}
+    assert {"जल चक्र", "मानसून"} <= terms
