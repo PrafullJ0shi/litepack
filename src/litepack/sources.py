@@ -60,7 +60,7 @@ def wiki_text(title: str, lang: str = "en") -> tuple[str, str]:
 def drop_back_matter(text: str) -> str:
     out, skip = [], False
     for line in text.split("\n"):
-        m = re.match(r"^(={2,4})\s*(.+?)\s*\1\s*$", line.strip())
+        m = re.match(r"^(={2,6})\s*([^=].*?)\s*\1\s*$", line.strip())
         if m:
             level, name = len(m.group(1)), m.group(2).strip().lower()
             if level == 2:

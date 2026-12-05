@@ -111,3 +111,8 @@ def test_hindi_definitions_with_english_name_and_kahte_hain():
          "भारत में मानसून जून से सितंबर तक सक्रिय रहता है और खेती इसी पर टिकी है।")
     terms = {x.term for x in find_terms(split_sections(t))}
     assert {"जल चक्र", "मानसून"} <= terms
+
+
+def test_wiki_subheadings_are_clean():
+    d = split_sections("== Structure ==\nCells have many parts inside them.\n=== Cell membrane ===\nThe membrane wraps the whole cell tightly.")
+    assert [s.title for s in d.sections] == ["Structure", "Cell membrane"]
