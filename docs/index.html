@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>litepack: small offline study pages from notes or Wikipedia</title>
+<meta name="description" content="Turn notes or a Wikipedia article into one small offline HTML study page with key points, a glossary and a self-test. Works on 2G and without JavaScript, in English and Hindi.">
+<meta property="og:title" content="litepack">
+<meta property="og:description" content="One small offline study page from notes or Wikipedia: key points, glossary, self-test. English and Hindi.">
+<meta property="og:image" content="https://prafullj0shi.github.io/litepack/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://prafullj0shi.github.io/litepack/">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>litepack</h1>
+    <p class="lede">Turn notes or an open textbook chapter into <strong>one small HTML file</strong> a student can
+      keep on a cheap phone: key points from each section, a glossary and a self-test. It opens offline, loads in
+      seconds on 2G and needs no JavaScript to read. Every key point is an exact sentence from the source.</p>
+  </header>
+
+  <section aria-labelledby="h-samples">
+    <h2 id="h-samples">Sample packs</h2>
+    <p class="small">Made from Wikipedia articles (CC BY-SA). Page size is the mobile article HTML without images.</p>
+    <table id="packs"><thead><tr><th>Article</th><th>Language</th><th>Pack</th><th class="hide-s">Article page</th><th class="hide-s">Terms</th><th>Questions</th></tr></thead><tbody></tbody></table>
+  </section>
+
+  <section aria-labelledby="h-make">
+    <h2 id="h-make">Make a pack from your own notes</h2>
+    <div class="input">
+      <label for="text">Notes <span class="hint">(paste text or Markdown; # headings become sections; English or Hindi)</span></label>
+      <textarea id="text" rows="12" spellcheck="false"></textarea>
+      <div class="row">
+        <label for="title">Title <span class="hint">(optional)</span><input id="title" type="text"></label>
+        <label for="file">Or open a .txt or .md file<input id="file" type="file" accept=".txt,.md,text/plain,text/markdown"></label>
+      </div>
+      <div class="row">
+        <button id="go" type="button">Make the pack</button>
+        <button id="sample" class="plain" type="button">Load sample notes</button>
+      </div>
+      <p id="status" class="status" role="status">Python loads in your browser the first time (about 8 MB). Your notes stay on this device.</p>
+    </div>
+    <div id="out" hidden>
+      <p class="report" id="report"></p>
+      <p><a id="dl" download="pack.html" href="#">Download the pack (.html)</a></p>
+      <iframe id="preview" title="Pack preview" sandbox="allow-scripts"></iframe>
+    </div>
+  </section>
+
+  <section class="notes" aria-labelledby="h-how">
+    <h2 id="h-how">How it works</h2>
+    <p>The text is split into sections and sentences (English full stops and the Hindi danda). In each section the
+      sentences closest to the section's overall vocabulary (TF-IDF) are kept as key points, in their original order;
+      equations and sentences that depend on the previous one are ranked lower. Terms come from definition patterns
+      such as "X is a ...", "X: ...", "X एक ... है" and "... को X कहते हैं", and only if the text uses them at least
+      twice. The self-test blanks a term in a key sentence, with other glossary terms as options; answers are hidden
+      in a "Show answer" box that works without JavaScript.</p>
+    <p>No language model is used, so nothing is invented, but the choices are statistical, not understood. Measured
+      on 16 articles: <a href="https://github.com/PrafullJ0shi/litepack/blob/main/docs/EVALS.md">evaluation</a>.
+      This page runs the same Python package as the
+      <a href="https://github.com/PrafullJ0shi/litepack">command line tool</a>, in your browser with Pyodide.</p>
+    <p class="small">Built by Prafull Joshi with AI-assisted coding. Code under the MIT licence.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
