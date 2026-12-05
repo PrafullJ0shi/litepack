@@ -29,6 +29,11 @@ def _cos(a: dict[str, float], b: dict[str, float]) -> float:
     return dot / (na * nb) if na and nb else 0.0
 
 
+# sentences that lean on the one before them read badly on their own
+DANGLING = ("this ", "these ", "those ", "it ", "they ", "such ", "however", "also ", "other ", "two other",
+            "in addition", "yet ", "but ", "यह ", "ये ", "इस ", "इसके ", "इसमें ", "इन ", "वह ", "उस ")
+
+
 def scores(sentences: list[str], idf: dict[str, float]) -> list[float]:
     vecs = [_vec(s, idf) for s in sentences]
     centroid: dict[str, float] = {}
@@ -40,7 +45,8 @@ def scores(sentences: list[str], idf: dict[str, float]) -> list[float]:
         n = len(s.split())
         length = 1.0 if 8 <= n <= 40 else 0.6          # very short or very long sentences read badly alone
         position = 1.0 + 0.3 / (1 + i)                  # opening sentences often state the topic
-        out.append(_cos(v, centroid) * length * position)
+        alone = 0.7 if s.lower().startswith(DANGLING) else 1.0
+        out.append(_cos(v, centroid) * length * position * alone)
     return out
 
 
